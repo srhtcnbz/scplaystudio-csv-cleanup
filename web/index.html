@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My own demo project – CSV Cleanup</title>
+  <meta name="description" content="My own demo project: before/after view of a CSV cleanup script. Personal demo by scplaystudio, not client work." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="banner">My own demo project</div>
+  <header>
+    <h1>My own demo project: CSV Cleanup</h1>
+    <p>A Python script cleans messy order CSVs. Below is the sample data before and after cleanup. All names are fictional sample data.</p>
+  </header>
+  <main>
+    <section>
+      <h2>Before (messy sample)</h2>
+      <p class="note">Extra spaces, mixed date formats, mixed-case emails, blank rows, a duplicate and missing fields. Shown raw so the whitespace stays visible.</p>
+      <div class="scroll"><table id="before"></table></div>
+    </section>
+    <section>
+      <h2>After (cleaned)</h2>
+      <div class="scroll"><table id="after"></table></div>
+      <p class="note" id="after-note"></p>
+    </section>
+    <section>
+      <h2>Try your own CSV</h2>
+      <p class="note">Runs entirely in your browser; nothing is uploaded. The JavaScript applies the same rules as the Python script (<code>csv_cleanup.py</code>): trim, snake_case headers, drop empty rows, ISO dates (slash dates read as month/day), lowercase emails, collapse spaces, title-case names and cities, drop duplicates, fixed column order.</p>
+      <input type="file" id="file" accept=".csv,text/csv" aria-label="Choose a CSV file" />
+      <div class="scroll"><table id="custom"></table></div>
+      <button id="download" hidden>Download cleaned CSV</button>
+    </section>
+  </main>
+  <footer>My own demo project by scplaystudio. This is a personal demo, not client work.</footer>
+  <script src="sample-data.js"></script>
+  <script src="cleanup.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
